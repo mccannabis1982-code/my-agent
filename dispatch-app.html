@@ -382,9 +382,10 @@ document.getElementById("intake-form").addEventListener("submit", function (e) {
 });
 
 /* ---------- partners ---------- */
+var SEED_PARTNERS = [{ id: "KP-20261127-001", name: "Genuin Roofing", trades: ["Roofing & Roof Repair"], areas: "77351 + 45-mile radius (Livingston; Liberty, San Jacinto, Montgomery, north Harris)", phone: "(936) 328-0803", email: "genuinroofing@gmail.com", licensedTrades: [] }];
 function renderPartners() {
   var list = document.getElementById("partner-list");
-  var partners = load(LS_PARTNERS);
+  var partners = SEED_PARTNERS.concat(load(LS_PARTNERS).filter(function (p) { return p.name !== "Genuin Roofing"; }));
   var note = document.querySelector("#tab-partners .note");
   if (!partners.length) {
     note.style.display = "block";
