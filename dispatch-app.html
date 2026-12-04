@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Kingwood Home Repair Dispatch | Drywall, Painting, Plumbing, Electrical, HVAC &amp; More — Greater Houston</title>
-<meta name="description" content="Kingwood home repair dispatch across Greater Houston. Drywall, painting, plumbing, electrical, HVAC, roofing and more — licensed partners do the work. Call 713-446-9457.">
+<meta name="description" content="Kingwood home repair dispatch across Greater Houston. Drywall, painting, plumbing, electrical, HVAC, roofing and more — licensed partners do the work. Email dispatch@kingwooddigitalstore.com.">
 <meta name="keywords" content="Kingwood home repair, home repair dispatch Greater Houston, drywall repair Kingwood, make-ready, painting, subfloor repair, carpet install, flooring, licensed plumber Houston, licensed electrician Houston, licensed HVAC Houston, roofing, deep clean, garage cleanout, handyman, Harris County, Montgomery County, Fort Bend County, Brazoria County, Galveston County, Chambers County, Austin County, Liberty County, San Jacinto County, Waller County">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -16,8 +16,7 @@
   "@type": "LocalBusiness",
   "name": "Kingwood Repair Dispatch",
   "description": "Home repair dispatch serving Greater Houston. Registered partner companies do the repair work; Chris McCann dispatches. Plumbing, electrical and HVAC jobs go only to licensed partners.",
-  "telephone": "+1-713-446-9457",
-  "email": "mccann.c808@gmail.com",
+  "email": "dispatch@kingwooddigitalstore.com",
   "areaServed": [
     { "@type": "AdministrativeArea", "name": "Austin County, Texas" },
     { "@type": "AdministrativeArea", "name": "Brazoria County, Texas" },
@@ -41,6 +40,7 @@
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Electrical" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "HVAC" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Roofing & Roof Repair" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Appliance Repair" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Room-by-Room Deep Clean" }, "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "USD", "minPrice": 195, "maxPrice": 330 } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Garage Cleanout & Organize" }, "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "USD", "minPrice": 149 } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "General Handyman" } }
@@ -111,8 +111,8 @@
   <p>Home repairs across Greater Houston &mdash; dispatched by Chris McCann. Chris does no repair work himself; registered partner companies do the work.</p>
 </header>
 <div class="contact-bar">
-  <a href="tel:7134469457">&#9742; 713-446-9457</a>
-  <a href="mailto:mccann.c808@gmail.com">&#9993; mccann.c808@gmail.com</a>
+  <span style="display:inline-block;background:#ffffff22;color:#fff;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:600;border:1px solid #ffffff44">&#9742; Business line &mdash; coming tonight</span>
+  <a href="mailto:dispatch@kingwooddigitalstore.com">&#9993; dispatch@kingwooddigitalstore.com</a>
 </div>
 <nav class="tabs" role="tablist">
   <button class="active" data-tab="intake" role="tab">Intake</button>
@@ -153,6 +153,7 @@
         <option>Room-by-Room Deep Clean</option>
         <option>Garage Cleanout &amp; Organize</option>
         <option>General Handyman</option>
+        <option>Appliance Repair</option>
       </select>
       <div id="price-hint" class="price-hint"></div>
       <div id="lic-flag" class="lic-flag">&#9888; This trade goes ONLY to a licensed partner. A licensed partner must be registered before this job can be assigned.</div>
@@ -181,7 +182,7 @@
   <!-- ============ PARTNERS ============ -->
   <section id="tab-partners" class="tab-panel">
     <h2>Registered Partners</h2>
-    <div class="note"><b>No partner companies are registered yet.</b> A company appears here only after it has agreed to take jobs through this dispatch. No companies are listed until then &mdash; nothing here is invented.</div>
+    <div class="note">A company appears here only after it has agreed to take jobs through this dispatch. Nothing here is invented.</div>
     <div id="partner-list"></div>
     <div class="card">
       <h2 style="font-size:16px">Add a Partner</h2>
@@ -204,6 +205,7 @@
           <option>Room-by-Room Deep Clean</option>
           <option>Garage Cleanout &amp; Organize</option>
           <option>General Handyman</option>
+        <option>Appliance Repair</option>
         </select>
         <div class="hint">Hold Ctrl (or Cmd) to pick more than one.</div>
         <label for="p-areas">Areas served <span class="req">*</span></label>
@@ -244,7 +246,7 @@
   </section>
 </main>
 <footer>
-  Kingwood Repair Dispatch &middot; Chris McCann &middot; 713-446-9457 &middot; mccann.c808@gmail.com<br>
+  Kingwood Repair Dispatch &middot; Chris McCann &middot; dispatch@kingwooddigitalstore.com &middot; Business line coming tonight<br>
   Greater Houston service area. No payments are taken in this app.
 </footer>
 
@@ -396,10 +398,10 @@ document.getElementById("intake-form").addEventListener("submit", function (e) {
 });
 
 /* ---------- partners ---------- */
-var SEED_PARTNERS = [{ id: "KP-20261127-001", name: "Genuin Roofing", trades: ["Roofing & Roof Repair"], areas: "77351 + 45-mile radius (Livingston; Liberty, San Jacinto, Montgomery, north Harris)", phone: "(936) 328-0803", email: "genuinroofing@gmail.com", licensedTrades: [] }];
+var SEED_PARTNERS = [{ id: "KP-20261127-001", name: "Genuin Roofing", trades: ["Roofing & Roof Repair"], areas: "77351 + 45-mile radius (Livingston; Liberty, San Jacinto, Montgomery, north Harris)", phone: "(936) 328-0803", email: "genuinroofing@gmail.com", licensedTrades: [] }, { id: "KP-20261201-002", name: "SqFt Painting", trades: ["Painting"], areas: "Montgomery County, Northern Houston, Conroe", phone: "(832) 534-0176", email: "info@sqftpainting.com", licensedTrades: [] }, { id: "KP-20261202-003", name: "Appliance's Best Service", trades: ["Appliance Repair"], areas: "Katy, Sugar Land, Richmond, Missouri City, Cypress + west Houston (50 ZIPs)", phone: "", email: "appliancesbestservice@gmail.com", licensedTrades: [] }, { id: "KP-20261203-004", name: "A-Quik Renovations & Roofing", trades: ["Roofing & Roof Repair", "General Handyman"], areas: "Spring, Conroe, New Caney, Houston, The Woodlands, Tomball, Humble, Atascocita, Cypress \u2014 renovations within 30 miles of Spring; roofing anywhere", phone: "(346) 334-6003", email: "info@a-quikrenovationsandroofing.com", licensedTrades: [] }];
 function renderPartners() {
   var list = document.getElementById("partner-list");
-  var partners = SEED_PARTNERS.concat(load(LS_PARTNERS).filter(function (p) { return p.name !== "Genuin Roofing"; }));
+  var partners = SEED_PARTNERS.concat(load(LS_PARTNERS).filter(function (p) { return SEED_PARTNERS.every(function (s) { return s.id !== p.id; }); }));
   var note = document.querySelector("#tab-partners .note");
   if (!partners.length) {
     note.style.display = "block";
@@ -409,10 +411,11 @@ function renderPartners() {
   note.style.display = "none";
   list.innerHTML = partners.map(function (p) {
     var lic = (p.licensedTrades || []).length ? ' <span class="badge licensed">Licensed: ' + esc(p.licensedTrades.join(", ")) + "</span>" : "";
+    var contact = (p.phone ? "Phone: " + esc(p.phone) : "") + ((p.phone && p.email) ? " &middot; " : "") + (p.email ? esc(p.email) : "");
     return '<div class="partner-item"><div class="title">' + esc(p.name) + lic + '</div>' +
       '<div class="meta">Trades: ' + esc(p.trades.join(", ")) + "</div>" +
       '<div class="meta">Areas: ' + esc(p.areas) + "</div>" +
-      '<div class="meta">Phone: ' + esc(p.phone) + (p.email ? " &middot; " + esc(p.email) : "") + "</div></div>";
+      '<div class="meta">' + contact + "</div></div>";
   }).join("");
 }
 
