@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Kingwood Home Repair Dispatch | Drywall, Painting, Plumbing, Electrical, HVAC &amp; More — Greater Houston</title>
-<meta name="description" content="Kingwood home repair dispatch across Greater Houston. Drywall, painting, plumbing, electrical, HVAC, roofing and more — licensed partners do the work. Email dispatch@kingwooddigitalstore.com.">
-<meta name="keywords" content="Kingwood home repair, home repair dispatch Greater Houston, drywall repair Kingwood, make-ready, painting, subfloor repair, carpet install, flooring, licensed plumber Houston, licensed electrician Houston, licensed HVAC Houston, roofing, deep clean, garage cleanout, handyman, Harris County, Montgomery County, Fort Bend County, Brazoria County, Galveston County, Chambers County, Austin County, Liberty County, San Jacinto County, Waller County">
+<title>Kingwood Home Repair Dispatch | Drywall, Painting, Roofing, Appliance Repair &amp; More — Greater Houston</title>
+<meta name="description" content="Kingwood home repair dispatch across Greater Houston. Drywall, painting, roofing, appliance repair and more — partner companies do the work. Plumbing, electrical and HVAC jobs go only to licensed partners when one is registered. Email dispatch@kingwooddigitalstore.com.">
+<meta name="keywords" content="Kingwood home repair, home repair dispatch Greater Houston, drywall repair Kingwood, make-ready, painting, subfloor repair, carpet install, flooring, roofing, appliance repair Houston, deep clean, garage cleanout, handyman, Harris County, Montgomery County, Fort Bend County, Brazoria County, Galveston County, Chambers County, Austin County, Liberty County, San Jacinto County, Waller County">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kingwood Home Repair Dispatch — Greater Houston">
-<meta property="og:description" content="Kingwood home repair dispatch across Greater Houston. Drywall repair, make-ready, painting, flooring, plumbing, electrical, HVAC, roofing, deep clean and more — licensed partner companies do the work.">
+<meta property="og:description" content="Kingwood home repair dispatch across Greater Houston. Drywall repair, make-ready, painting, flooring, roofing, appliance repair, deep clean and more — partner companies do the work. Plumbing, electrical and HVAC jobs go only to licensed partners when one is registered.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "Kingwood Repair Dispatch",
-  "description": "Home repair dispatch serving Greater Houston. Registered partner companies do the repair work; Chris McCann dispatches. Plumbing, electrical and HVAC jobs go only to licensed partners.",
+  "description": "Home repair dispatch serving Greater Houston. Registered partner companies do the repair work; Chris McCann dispatches. Plumbing, electrical and HVAC jobs go only to licensed partners when one is registered.",
   "email": "dispatch@kingwooddigitalstore.com",
   "areaServed": [
     { "@type": "AdministrativeArea", "name": "Austin County, Texas" },
@@ -36,9 +36,6 @@
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Subfloor Repair & Replacement" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Carpet Install & Repair" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Flooring" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Plumbing" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Electrical" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "HVAC" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Roofing & Roof Repair" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Appliance Repair" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Room-by-Room Deep Clean" }, "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "USD", "minPrice": 195, "maxPrice": 330 } },
@@ -237,11 +234,11 @@
 
   <!-- ============ LEDGER ============ -->
   <section id="tab-ledger" class="tab-panel">
-    <h2>Ledger &mdash; 15% of Completed Jobs</h2>
-    <div class="note">The dispatch fee is <b>15% of each completed job</b>. Payment is arranged with the partner company &mdash; the dispatch takes no payments itself. A job total that isn&rsquo;t known yet shows as &ldquo;to be confirmed&rdquo; &mdash; totals are never guessed.</div>
+    <h2>Ledger &mdash; Dispatch Fee by Partner Rate</h2>
+    <div class="note">The dispatch fee is the <b>rate agreed with the partner</b> (15% standard, 10% where Chris accepted a counter). Payment is arranged with the partner company &mdash; the dispatch takes no payments itself. A job total that isn&rsquo;t known yet shows as &ldquo;to be confirmed&rdquo; &mdash; totals are never guessed.</div>
     <div class="card">
       <div id="ledger-rows"></div>
-      <div class="ledger-total"><span>Running total (15%)</span><span id="ledger-total">$0.00</span></div>
+      <div class="ledger-total"><span>Running total</span><span id="ledger-total">$0.00</span></div>
     </div>
   </section>
 </main>
@@ -262,7 +259,7 @@
    ===================================================================== */
 const DISPATCH_MCP_URL = "https://kingwood-dispatch.mccann-c808.workers.dev/intake";
 
-const TRADES = ["Drywall Repair","Make-Ready","Painting","Subfloor Repair & Replacement","Carpet Install & Repair","Flooring","Plumbing","Electrical","HVAC","Roofing & Roof Repair","Room-by-Room Deep Clean","Garage Cleanout & Organize","General Handyman"];
+const TRADES = ["Drywall Repair","Make-Ready","Painting","Subfloor Repair & Replacement","Carpet Install & Repair","Flooring","Plumbing","Electrical","HVAC","Roofing & Roof Repair","Room-by-Room Deep Clean","Garage Cleanout & Organize","General Handyman","Appliance Repair"];
 const LICENSED_TRADES = ["Plumbing","Electrical","HVAC","Roofing & Roof Repair"];
 const PRICE_RANGES = {
   "Drywall Repair": "small patch $175\u2013$250",
@@ -270,6 +267,7 @@ const PRICE_RANGES = {
   "Room-by-Room Deep Clean": "$195\u2013$330"
 };
 const SERVICE_COUNTIES = ["Austin","Brazoria","Chambers","Fort Bend","Galveston","Harris","Liberty","Montgomery","Waller","San Jacinto"];
+const SERVICE_AREA_ZIPS = ["77339","77345","77338","77396","77346","77373","77379","77380","77365","77357","77372","77301","77302","77303","77304","77305","77306","77381","77382","77384","77385","77386","77387","77388","77389","77316","77356","77353","77354","77355","77318","77378","77362","77375","77377","77418","77474","77515","77566","77511","77578","77514","77523","77665","77469","77471","77441","77477","77545","77550","77590","77573","77539","77568","77575","77327","77533","77331","77359","77445","77484","77423"];
 
 const LS_JOBS = "dispatch_jobs_v1";
 const LS_PARTNERS = "dispatch_partners_v1";
@@ -280,6 +278,17 @@ function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function
 function money(n) { return "$" + Number(n).toFixed(2); }
 function uid() { return "J" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); }
 
+function partnerRateByName(name) {
+  if (!name || name === "awaiting_partner") return null;
+  var all = SEED_PARTNERS.concat(load(LS_PARTNERS));
+  var p = all.find(function (x) { return x.name === name; });
+  return p && typeof p.ratePct === "number" ? p.ratePct : null;
+}
+function feeText(jobTotal, partnerName) {
+  var r = partnerRateByName(partnerName);
+  if (r == null) return "to be confirmed (rate not on file)";
+  return money(jobTotal * r / 100) + " (" + r + "%)";
+}
 function priceText(trade) { return PRICE_RANGES[trade] || "to be confirmed by the partner from photos or a visit"; }
 function isLicensedTrade(trade) { return LICENSED_TRADES.indexOf(trade) !== -1; }
 
@@ -290,6 +299,8 @@ function addressInArea(address) {
     if (a.indexOf(SERVICE_COUNTIES[i].toLowerCase()) !== -1) return true;
   }
   if (/\bkingwood\b/.test(a) || /\bhouston\b/.test(a) || /\bhumble\b/.test(a) || /\bspring\b/.test(a) || /\bporter\b/.test(a) || /\batascocita\b/.test(a)) return true;
+  var zip = (address || "").match(/\b\d{5}\b/);
+  if (zip && SERVICE_AREA_ZIPS.indexOf(zip[0]) !== -1) return true;
   return false;
 }
 
@@ -379,10 +390,25 @@ document.getElementById("intake-form").addEventListener("submit", function (e) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ type: "new_request", job: job })
   }).then(function (r) {
-    if (r.ok) {
-      job.synced = true; save(LS_JOBS, load(LS_JOBS).map(function (j) { return j.id === job.id ? job : j; }));
+    return r.text().then(function (t) {
+      var data = null;
+      try { data = JSON.parse(t); } catch (e) { data = null; }
+      return { ok: r.ok, data: data };
+    });
+  }).then(function (res) {
+    if (res.ok && res.data && res.data.job_id) {
+      job.synced = true;
+      job.serverJobId = res.data.job_id;
+      if (res.data.assigned_partner) {
+        job.assignment = res.data.assigned_partner.company_name;
+        job.partnerId = res.data.assigned_partner.partner_id;
+      }
+      save(LS_JOBS, load(LS_JOBS).map(function (j) { return j.id === job.id ? job : j; }));
       msg.className = "status-msg ok";
-      msg.textContent = base + " Also sent to the dispatch server.";
+      msg.textContent = base + " Also sent to the dispatch server (job " + res.data.job_id + ").";
+    } else if (res.data && res.data.message) {
+      msg.className = "status-msg warn";
+      msg.textContent = base + " The dispatch server did not accept it: " + res.data.message + " Saved on this device only.";
     } else {
       msg.className = "status-msg warn";
       msg.textContent = base + " The dispatch server could not be reached, so the request is saved on this device only.";
@@ -398,7 +424,7 @@ document.getElementById("intake-form").addEventListener("submit", function (e) {
 });
 
 /* ---------- partners ---------- */
-var SEED_PARTNERS = [{ id: "KP-20261127-001", name: "Genuin Roofing", trades: ["Roofing & Roof Repair"], areas: "77351 + 45-mile radius (Livingston; Liberty, San Jacinto, Montgomery, north Harris)", phone: "(936) 328-0803", email: "genuinroofing@gmail.com", licensedTrades: [] }, { id: "KP-20261201-002", name: "SqFt Painting", trades: ["Painting"], areas: "Montgomery County, Northern Houston, Conroe", phone: "(832) 534-0176", email: "info@sqftpainting.com", licensedTrades: [] }, { id: "KP-20261202-003", name: "Appliance's Best Service", trades: ["Appliance Repair"], areas: "Katy, Sugar Land, Richmond, Missouri City, Cypress + west Houston (50 ZIPs)", phone: "", email: "appliancesbestservice@gmail.com", licensedTrades: [] }, { id: "KP-20261203-004", name: "A-Quik Renovations & Roofing", trades: ["Roofing & Roof Repair", "General Handyman"], areas: "Spring, Conroe, New Caney, Houston, The Woodlands, Tomball, Humble, Atascocita, Cypress \u2014 renovations within 30 miles of Spring; roofing anywhere", phone: "(346) 334-6003", email: "info@a-quikrenovationsandroofing.com", licensedTrades: [] }];
+var SEED_PARTNERS = [{ id: "KP-20261127-001", name: "Genuin Roofing", trades: ["Roofing & Roof Repair"], areas: "77351 + 45-mile radius (Livingston; Liberty, San Jacinto, Montgomery, north Harris)", phone: "(936) 328-0803", email: "genuinroofing@gmail.com", ratePct: 15, licensedTrades: [] }, { id: "KP-20261201-002", name: "SqFt Painting", trades: ["Painting"], areas: "Montgomery County, Northern Houston, Conroe", phone: "(832) 534-0176", email: "info@sqftpainting.com", ratePct: 15, licensedTrades: [] }, { id: "KP-20261202-003", name: "Appliance's Best Service", trades: ["Appliance Repair"], areas: "Katy, Sugar Land, Richmond, Missouri City, Cypress + west Houston (50 ZIPs)", phone: "", email: "appliancesbestservice@gmail.com", ratePct: 15, licensedTrades: [] }, { id: "KP-20261203-004", name: "A-Quik Renovations & Roofing", trades: ["Roofing & Roof Repair", "General Handyman"], areas: "Spring, Conroe, New Caney, Houston, The Woodlands, Tomball, Humble, Atascocita, Cypress \u2014 renovations within 30 miles of Spring; roofing anywhere", phone: "(346) 334-6003", email: "info@a-quikrenovationsandroofing.com", ratePct: 10, licensedTrades: ["Roofing & Roof Repair"] }];
 function renderPartners() {
   var list = document.getElementById("partner-list");
   var partners = SEED_PARTNERS.concat(load(LS_PARTNERS).filter(function (p) { return SEED_PARTNERS.every(function (s) { return s.id !== p.id; }); }));
@@ -489,7 +515,7 @@ function openJob(id, keep) {
     '<p><span class="lbl">Preferred time</span><br>' + esc(j.preferredTime || "not given") + '</p>' +
     '<p><span class="lbl">Price</span><br>' + esc(j.priceRange ? j.priceRange : "to be confirmed by the partner from photos or a visit") + '</p>' +
     (j.licensedOnly ? '<p><span class="badge licensed">Licensed partner only</span></p>' : '') +
-    '<p><span class="lbl">Job total</span><br>' + (j.jobTotal != null ? money(j.jobTotal) + ' &middot; 15% fee ' + money(j.jobTotal * 0.15) : "not known yet \u2014 to be confirmed") + '</p>';
+    '<p><span class="lbl">Job total</span><br>' + (j.jobTotal != null ? money(j.jobTotal) + ' &middot; dispatch fee ' + feeText(j.jobTotal, j.assignment) : "not known yet \u2014 to be confirmed") + '</p>';
 
   if (j.status !== "completed" && j.status !== "cancelled") {
     html += '<label for="assign-sel">Assign to partner</label><select id="assign-sel"><option value="">Keep awaiting partner</option>' +
@@ -548,18 +574,19 @@ function renderLedger() {
   var jobs = load(LS_JOBS).filter(function (j) { return j.status === "completed"; })
     .sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
   if (!jobs.length) {
-    rows.innerHTML = '<p class="empty">No completed jobs yet. The 15% fee appears here once a job is marked completed.</p>';
+    rows.innerHTML = '<p class="empty">No completed jobs yet. The dispatch fee appears here once a job is marked completed.</p>';
     totalEl.textContent = "$0.00";
     return;
   }
   var total = 0;
   rows.innerHTML = jobs.map(function (j) {
-    var fee = j.jobTotal != null ? j.jobTotal * 0.15 : null;
+    var rate = partnerRateByName(j.assignment);
+    var fee = (j.jobTotal != null && rate != null) ? j.jobTotal * rate / 100 : null;
     if (fee != null) total += fee;
     return '<div class="ledger-row"><div><b>' + esc(j.customer) + ' &mdash; ' + esc(j.trade) + '</b><br>' +
       '<span style="color:#555;font-size:14px">Partner: ' + esc(j.assignment === "awaiting_partner" ? "awaiting partner" : j.assignment) +
       ' &middot; Job total: ' + (j.jobTotal != null ? money(j.jobTotal) : "to be confirmed") + '</span></div>' +
-      '<div style="white-space:nowrap;font-weight:700">' + (fee != null ? money(fee) : "to be confirmed") + '</div></div>';
+      '<div style="white-space:nowrap;font-weight:700">' + (fee != null ? money(fee) + " (" + rate + "%)" : (j.jobTotal != null ? "to be confirmed (rate not on file)" : "to be confirmed")) + '</div></div>';
   }).join("");
   totalEl.textContent = money(total);
 }
