@@ -7,6 +7,7 @@
 <meta name="description" content="Kingwood home repair dispatch across Greater Houston. Drywall, painting, roofing, appliance repair and more — partner companies do the work. Plumbing, electrical and HVAC jobs go only to licensed partners when one is registered. Email dispatch@kingwooddispatch.com.">
 <meta name="keywords" content="Kingwood home repair, home repair dispatch Greater Houston, drywall repair Kingwood, make-ready, painting, subfloor repair, carpet install, flooring, roofing, appliance repair Houston, deep clean, garage cleanout, handyman, Harris County, Montgomery County, Fort Bend County, Brazoria County, Galveston County, Chambers County, Austin County, Liberty County, San Jacinto County, Waller County">
 <meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mccannabis1982-code.github.io/my-agent/dispatch-app.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kingwood Home Repair Dispatch — Greater Houston">
 <meta property="og:description" content="Kingwood home repair dispatch across Greater Houston. Drywall repair, make-ready, painting, flooring, roofing, appliance repair, deep clean and more — partner companies do the work. Plumbing, electrical and HVAC jobs go only to licensed partners when one is registered.">
@@ -14,7 +15,7 @@
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  "name": "Kingwood Repair Dispatch",
+  "name": "Kingwood Home Repair Dispatch",
   "description": "Home repair dispatch serving Greater Houston. Registered partner companies do the repair work; Chris McCann dispatches. Plumbing, electrical and HVAC jobs go only to licensed partners when one is registered.",
   "email": "dispatch@kingwooddispatch.com",
   "areaServed": [
@@ -93,9 +94,6 @@
   .detail { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
   .detail p { margin: 6px 0; font-size: 15px; }
   .detail .lbl { font-weight: 700; color: #555; font-size: 13px; text-transform: uppercase; letter-spacing: .4px; }
-  .ledger-row { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eee; font-size: 15px; }
-  .ledger-row:last-child { border-bottom: none; }
-  .ledger-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; padding: 12px 0 4px; }
   .empty { color: #555; font-size: 15px; padding: 8px 0; }
   footer { padding: 16px; text-align: center; font-size: 13px; color: #666; }
   .checklist { font-size: 14px; color: #444; margin: 8px 0 0 18px; }
@@ -104,18 +102,17 @@
 </head>
 <body>
 <header>
-  <h1>Kingwood Repair Dispatch</h1>
+  <h1>Kingwood Home Repair Dispatch</h1>
   <p>Home repairs across Greater Houston &mdash; dispatched by Chris McCann. Chris does no repair work himself; registered partner companies do the work.</p>
 </header>
 <div class="contact-bar">
-  <span style="display:inline-block;background:#ffffff22;color:#fff;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:600;border:1px solid #ffffff44">&#9742; Business line &mdash; coming tonight</span>
+  <span style="display:inline-block;background:#ffffff22;color:#fff;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:600;border:1px solid #ffffff44">&#9742; <a href="tel:+13464232547" style="color:#fff">+1 346-423-2547</a></span>
   <a href="mailto:dispatch@kingwooddispatch.com">&#9993; dispatch@kingwooddispatch.com</a>
 </div>
 <nav class="tabs" role="tablist">
   <button class="active" data-tab="intake" role="tab">Intake</button>
   <button data-tab="partners" role="tab">Partners</button>
   <button data-tab="jobs" role="tab">Jobs</button>
-  <button data-tab="ledger" role="tab">Ledger</button>
 </nav>
 <main>
   <!-- ============ INTAKE ============ -->
@@ -139,6 +136,7 @@
         <option value="">Choose a trade&hellip;</option>
         <option>Drywall Repair</option>
         <option>Make-Ready</option>
+        <option>48-Hour Make-Ready Turn</option>
         <option>Painting</option>
         <option>Subfloor Repair &amp; Replacement</option>
         <option>Carpet Install &amp; Repair</option>
@@ -154,6 +152,14 @@
       </select>
       <div id="price-hint" class="price-hint"></div>
       <div id="lic-flag" class="lic-flag">&#9888; This trade goes ONLY to a licensed partner. A licensed partner must be registered before this job can be assigned.</div>
+      <div id="turn-parts" style="display:none;margin-top:10px">
+        <div class="hint" style="margin-bottom:6px"><b>48-hour make-ready turn:</b> the unit is rent-ready within 48 hours. Each part goes to the partner that covers that trade, and each confirms its price before work starts. Uncheck any part the unit does not need. Licensed work (plumbing, electrical, HVAC) is never part of a turn &mdash; book it as a separate job.</div>
+        <label style="display:block;font-weight:normal"><input type="checkbox" class="turn-part" value="Drywall Repair" checked> Drywall patch</label>
+        <label style="display:block;font-weight:normal"><input type="checkbox" class="turn-part" value="Painting" checked> Paint touch-ups</label>
+        <label style="display:block;font-weight:normal"><input type="checkbox" class="turn-part" value="General Handyman" checked> Minor repairs / punch list</label>
+        <label style="display:block;font-weight:normal"><input type="checkbox" class="turn-part" value="Appliance Repair" checked> Appliance check</label>
+        <label style="display:block;font-weight:normal"><input type="checkbox" class="turn-part" value="Room-by-Room Deep Clean" checked> Deep clean (last)</label>
+      </div>
 
       <label for="f-desc">Description <span class="req">*</span></label>
       <textarea id="f-desc" required placeholder="What needs fixing? Include room, size, and anything the partner should know."></textarea>
@@ -186,7 +192,7 @@
       <p style="font-size:14px">The 48-hour clock starts when the keys are in hand. It pauses only if the unit needs work outside the turn &mdash; a major repair, a part on order, or a decision that needs the property manager&rsquo;s go-ahead first. If the clock has to pause, we say so before it stops, not after.</p>
       <p style="font-size:14px">The turn checklist and photo report come with every turn, so you can see exactly what was done before the next tenant moves in.</p>
       <p style="font-size:14px"><b>Leftovers pay part of the turn:</b> furniture or appliances left behind get photographed, listed, and sold. We keep 20% &mdash; and only when an item actually sells. The rest credits against the turn invoice. Nothing is sold without the property manager&rsquo;s written OK on that unit.</p>
-      <p style="font-size:14px"><b>Price:</b> flat per unit, confirmed before work starts &mdash; never guessed. To request a turn, call <a href="tel:+13464232547">+1 346-423-2547</a>, email <a href="mailto:jobs@kingwooddispatch.com">jobs@kingwooddispatch.com</a>, or send it through the intake form above (trade: Make-Ready).</p>
+      <p style="font-size:14px"><b>Price:</b> flat per unit, confirmed before work starts &mdash; never guessed. To request a turn, call <a href="tel:+13464232547">+1 346-423-2547</a>, email <a href="mailto:jobs@kingwooddispatch.com">jobs@kingwooddispatch.com</a>, or send it through the intake form above (trade: 48-Hour Make-Ready Turn).</p>
     </div>
   </section>
 
@@ -246,18 +252,9 @@
     <div id="job-list"></div>
   </section>
 
-  <!-- ============ LEDGER ============ -->
-  <section id="tab-ledger" class="tab-panel">
-    <h2>Ledger &mdash; Dispatch Fee by Partner Rate</h2>
-    <div class="note">The dispatch fee is the <b>rate agreed with the partner</b> (15% standard, 10% where Chris accepted a counter). Payment is arranged with the partner company &mdash; the dispatch takes no payments itself. A job total that isn&rsquo;t known yet shows as &ldquo;to be confirmed&rdquo; &mdash; totals are never guessed.</div>
-    <div class="card">
-      <div id="ledger-rows"></div>
-      <div class="ledger-total"><span>Running total</span><span id="ledger-total">$0.00</span></div>
-    </div>
-  </section>
 </main>
 <footer>
-  Kingwood Repair Dispatch &middot; Chris McCann &middot; dispatch@kingwooddispatch.com &middot; +1 346-423-2547<br>
+  Kingwood Home Repair Dispatch &middot; Chris McCann &middot; dispatch@kingwooddispatch.com &middot; +1 346-423-2547<br>
   Greater Houston service area. No payments are taken in this app.
 </footer>
 
@@ -265,15 +262,13 @@
 "use strict";
 /* =====================================================================
    CONFIG — hosted dispatch server (MCP).
-   Live since Dec 1, 2026: https://kingwood-dispatch.mccann-c808.workers.dev
-   (Cloudflare Worker kingwood-dispatch, KV DISPATCH_KV). The app sends
-   new requests to that server's /intake endpoint. If the server is
-   unreachable, requests still save on this device and the app says so
-   plainly.
+   Live since Dec 1, 2026: the app sends new requests to the hosted
+   dispatch server's /intake endpoint. If the server is unreachable,
+   requests still save on this device and the app says so plainly.
    ===================================================================== */
 const DISPATCH_MCP_URL = "https://kingwood-dispatch.mccann-c808.workers.dev/intake";
 
-const TRADES = ["Drywall Repair","Make-Ready","Painting","Subfloor Repair & Replacement","Carpet Install & Repair","Flooring","Plumbing","Electrical","HVAC","Roofing & Roof Repair","Room-by-Room Deep Clean","Garage Cleanout & Organize","General Handyman","Appliance Repair"];
+const TRADES = ["Drywall Repair","Make-Ready","48-Hour Make-Ready Turn","Painting","Subfloor Repair & Replacement","Carpet Install & Repair","Flooring","Plumbing","Electrical","HVAC","Roofing & Roof Repair","Room-by-Room Deep Clean","Garage Cleanout & Organize","General Handyman","Appliance Repair"];
 const LICENSED_TRADES = ["Plumbing","Electrical","HVAC","Roofing & Roof Repair"];
 const PRICE_RANGES = {
   "Drywall Repair": "small patch $175\u2013$250",
@@ -292,17 +287,6 @@ function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function
 function money(n) { return "$" + Number(n).toFixed(2); }
 function uid() { return "J" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); }
 
-function partnerRateByName(name) {
-  if (!name || name === "awaiting_partner") return null;
-  var all = SEED_PARTNERS.concat(load(LS_PARTNERS));
-  var p = all.find(function (x) { return x.name === name; });
-  return p && typeof p.ratePct === "number" ? p.ratePct : null;
-}
-function feeText(jobTotal, partnerName) {
-  var r = partnerRateByName(partnerName);
-  if (r == null) return "to be confirmed (rate not on file)";
-  return money(jobTotal * r / 100) + " (" + r + "%)";
-}
 function priceText(trade) { return PRICE_RANGES[trade] || "to be confirmed by the partner from photos or a visit"; }
 function isLicensedTrade(trade) { return LICENSED_TRADES.indexOf(trade) !== -1; }
 
@@ -327,7 +311,6 @@ tabButtons.forEach(function (btn) {
     document.querySelectorAll(".tab-panel").forEach(function (p) { p.classList.remove("active"); });
     document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
     if (btn.dataset.tab === "jobs") renderJobs();
-    if (btn.dataset.tab === "ledger") renderLedger();
     if (btn.dataset.tab === "partners") renderPartners();
   });
 });
@@ -348,6 +331,7 @@ tradeSel.addEventListener("change", function () {
   else if (t) { priceHint.textContent = "Price to be confirmed by the partner from photos or a visit."; priceHint.classList.add("show"); }
   else { priceHint.classList.remove("show"); }
   licFlag.classList.toggle("show", isLicensedTrade(t));
+  document.getElementById("turn-parts").style.display = (t === "48-Hour Make-Ready Turn") ? "block" : "none";
 });
 addrInput.addEventListener("input", function () {
   var v = addrInput.value.trim();
@@ -372,6 +356,15 @@ document.getElementById("intake-form").addEventListener("submit", function (e) {
     return;
   }
   var inArea = addressInArea(address);
+  var subTasks = null;
+  if (trade === "48-Hour Make-Ready Turn") {
+    subTasks = Array.prototype.map.call(document.querySelectorAll(".turn-part:checked"), function (c) { return c.value; });
+    if (!subTasks.length) {
+      msg.className = "status-msg err";
+      msg.textContent = "A turn needs at least one part — check the parts this unit needs.";
+      return;
+    }
+  }
   var job = {
     id: uid(), createdAt: new Date().toISOString(),
     customer: name, phone: phone, address: address, trade: trade,
@@ -381,6 +374,7 @@ document.getElementById("intake-form").addEventListener("submit", function (e) {
     priceRange: PRICE_RANGES[trade] || null,
     inArea: inArea, jobTotal: null, synced: false
   };
+  if (subTasks) job.subTasks = subTasks;
   var jobs = load(LS_JOBS);
   jobs.push(job);
   save(LS_JOBS, jobs);
@@ -528,15 +522,12 @@ function openJob(id, keep) {
     '<p><span class="lbl">Description</span><br>' + esc(j.description) + '</p>' +
     '<p><span class="lbl">Preferred time</span><br>' + esc(j.preferredTime || "not given") + '</p>' +
     '<p><span class="lbl">Price</span><br>' + esc(j.priceRange ? j.priceRange : "to be confirmed by the partner from photos or a visit") + '</p>' +
-    (j.licensedOnly ? '<p><span class="badge licensed">Licensed partner only</span></p>' : '') +
-    '<p><span class="lbl">Job total</span><br>' + (j.jobTotal != null ? money(j.jobTotal) + ' &middot; dispatch fee ' + feeText(j.jobTotal, j.assignment) : "not known yet \u2014 to be confirmed") + '</p>';
+    (j.licensedOnly ? '<p><span class="badge licensed">Licensed partner only</span></p>' : '');
 
   if (j.status !== "completed" && j.status !== "cancelled") {
     html += '<label for="assign-sel">Assign to partner</label><select id="assign-sel"><option value="">Keep awaiting partner</option>' +
       eligible.map(function (p) { return '<option value="' + esc(p.id) + '"' + (j.partnerId === p.id ? " selected" : "") + '>' + esc(p.name) + '</option>'; }).join("") + '</select>';
     if (!eligible.length) html += '<div class="hint">No registered partner covers this trade' + (j.licensedOnly ? ' with the required license' : '') + ' yet. Add one on the Partners tab first.</div>';
-    html += '<label for="total-input">Job total ($) &mdash; enter only when the partner confirms it</label>' +
-      '<input id="total-input" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Leave blank if not known" value="' + (j.jobTotal != null ? j.jobTotal : "") + '">';
     html += '<div style="margin-top:10px">' +
       (j.status === "requested" ? '<button class="btn small" data-act="confirm">Mark confirmed</button>' : '') +
       (j.status === "confirmed" ? '<button class="btn small" data-act="complete">Mark completed</button>' : '') +
@@ -581,34 +572,9 @@ function openJob(id, keep) {
   if (!keep) detail.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-/* ---------- ledger ---------- */
-function renderLedger() {
-  var rows = document.getElementById("ledger-rows");
-  var totalEl = document.getElementById("ledger-total");
-  var jobs = load(LS_JOBS).filter(function (j) { return j.status === "completed"; })
-    .sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
-  if (!jobs.length) {
-    rows.innerHTML = '<p class="empty">No completed jobs yet. The dispatch fee appears here once a job is marked completed.</p>';
-    totalEl.textContent = "$0.00";
-    return;
-  }
-  var total = 0;
-  rows.innerHTML = jobs.map(function (j) {
-    var rate = partnerRateByName(j.assignment);
-    var fee = (j.jobTotal != null && rate != null) ? j.jobTotal * rate / 100 : null;
-    if (fee != null) total += fee;
-    return '<div class="ledger-row"><div><b>' + esc(j.customer) + ' &mdash; ' + esc(j.trade) + '</b><br>' +
-      '<span style="color:#555;font-size:14px">Partner: ' + esc(j.assignment === "awaiting_partner" ? "awaiting partner" : j.assignment) +
-      ' &middot; Job total: ' + (j.jobTotal != null ? money(j.jobTotal) : "to be confirmed") + '</span></div>' +
-      '<div style="white-space:nowrap;font-weight:700">' + (fee != null ? money(fee) + " (" + rate + "%)" : (j.jobTotal != null ? "to be confirmed (rate not on file)" : "to be confirmed")) + '</div></div>';
-  }).join("");
-  totalEl.textContent = money(total);
-}
-
 /* ---------- init ---------- */
 renderPartners();
 renderJobs();
-renderLedger();
 </script>
 </body>
 </html>
